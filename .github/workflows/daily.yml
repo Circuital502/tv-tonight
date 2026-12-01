@@ -2,8 +2,13 @@ name: Update TV listings
 
 on:
   schedule:
-    - cron: "0 10 * * *"   # 10:00 UTC = about 6 AM Eastern (5 AM in winter)
-  workflow_dispatch:        # lets you run it by hand from the Actions tab
+    # GitHub often starts scheduled runs hours late, so start overnight (all after midnight Eastern)
+    # and use off-peak minutes. Runs after the page is current make no change.
+    - cron: "17 6 * * *"    # about 1:17 AM Eastern (2:17 in summer)
+    - cron: "7 8 * * *"     # about 3:07 AM Eastern
+    - cron: "43 9 * * *"    # about 4:43 AM Eastern
+    - cron: "29 11 * * *"   # about 6:29 AM Eastern
+  workflow_dispatch:         # lets you run it by hand from the Actions tab
 
 permissions:
   contents: write
