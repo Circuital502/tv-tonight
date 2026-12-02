@@ -77,7 +77,7 @@ body = "\n\n".join(blocks) or ('<section class="slot"><div class="show"><p class
 pretty = f"{today.strftime('%A, %B')} {today.day}, {today.year}"
 generated = datetime.now(ET).strftime("%I:%M %p ET").lstrip("0")
 
-PAGE = """<!DOCTYPE html>
+PAGE = r"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -109,16 +109,72 @@ a{color:inherit}
 <body>
 <main>
 <h1><span>On TV Tonight</span></h1>
-<p class="date">Primetime on ABC · CBS · The CW · FOX · NBC<br>@@PRETTY@@ — all times Eastern (Central: one hour earlier)</p>
+<p class="date">Primetime on ABC · CBS · The CW · FOX · NBC<br><span id="prettydate">@@PRETTY@@</span> — all times Eastern (Central: one hour earlier)</p>
 <div id="stale">This listing is for @@PRETTY@@ and may be out of date.</div>
 
+<div id="listings">
 @@BODY@@
+</div>
 
 <p class="note">Listings come from a community database and mainly cover scheduled episodes. Live sports, specials and repeats may be missing, and times can change.</p>
-<footer>Updated @@GENERATED@@. Listings data from <a href="https://www.tvmaze.com">TVmaze.com</a> (CC BY-SA).</footer>
+<footer id="foot">Updated @@GENERATED@@. Listings data from <a href="https://www.tvmaze.com">TVmaze.com</a> (CC BY-SA).</footer>
 </main>
 <script>
-try{var n=new Date(),k=n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate();if(k!=="@@JS@@")document.getElementById("stale").style.display="block";}catch(e){}
+(function(){
+var BAKED="@@ISO@@", TZ="America/New_York";
+var NET={"abc":"ABC","nbc":"NBC","cbs":"CBS","fox":"FOX","the cw":"CW","cw":"CW"};
+var ORDER=["ABC","CBS","CW","FOX","NBC"];
+function parts(d){var o={};new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(function(p){o[p.type]=p.value;});return o;}
+function iso(p){return p.year+"-"+p.month+"-"+p.day;}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function clean(t){
+  var s=new DOMParser().parseFromString(t||"","text/html").body.textContent.trim();
+  if(s.length<=200)return s;
+  var sents=s.match(/[^.!?]+[.!?]+\s*/g)||[],out="";
+  for(var i=0;i<sents.length;i++){if((out+sents[i]).trim().length>200)break;out+=sents[i];}
+  return out.trim()||s.slice(0,200).replace(/\s+\S*$/,"")+"…";
+}
+var today=iso(parts(new Date()));
+if(today===BAKED)return;                       // page is current: nothing to do
+var stale=document.getElementById("stale");
+stale.style.display="block";                    // shown until a live refresh succeeds
+fetch("https://api.tvmaze.com/schedule?country=US&date="+today).then(function(r){if(!r.ok)throw new Error("bad status");return r.json();}).then(function(eps){
+  var slots={},seen={};
+  eps.forEach(function(ep){
+    var show=ep.show||{},net=NET[(((show.network||{}).name)||"").trim().toLowerCase()];
+    if(!net||!ep.airstamp)return;
+    var p=parts(new Date(ep.airstamp));
+    if(iso(p)!==today)return;
+    var mins=Math.round((parseInt(p.hour,10)*60+parseInt(p.minute,10))/30)*30,h=Math.floor(mins/60);
+    if(h<20||h>=23)return;
+    var id=net+"|"+show.name+"|"+mins;if(seen[id])return;seen[id]=1;
+    (slots[mins]=slots[mins]||[]).push({net:net,name:show.name||"?",ep:ep});
+  });
+  var box=document.getElementById("listings");box.textContent="";
+  var keys=Object.keys(slots).map(Number).sort(function(a,b){return a-b;});
+  if(!keys.length){var none=el("section","slot");none.appendChild(el("p","d","No listings found for tonight yet."));box.appendChild(none);}
+  keys.forEach(function(m){
+    var sec=el("section","slot");
+    sec.appendChild(el("h2","",(Math.floor(m/60)%12||12)+":"+("0"+(m%60)).slice(-2)+" PM"));
+    slots[m].sort(function(a,b){return ORDER.indexOf(a.net)-ORDER.indexOf(b.net)||(a.name<b.name?-1:1);}).forEach(function(it){
+      var ep=it.ep,row=el("div","show");
+      row.appendChild(el("span","net "+it.net.toLowerCase(),it.net));
+      row.appendChild(el("span","t",it.name));
+      var se=(ep.season&&ep.number)?"S"+ep.season+" E"+ep.number:"";
+      var sub=[ep.name||"",se].filter(Boolean).join(" · ");
+      if(sub){row.appendChild(document.createTextNode(" – "));row.appendChild(el("span","ep",sub));}
+      if(ep.airdate===today)row.appendChild(el("span","new","New"));
+      var d=clean(ep.summary);if(d)row.appendChild(el("p","d",d));
+      sec.appendChild(row);
+    });
+    box.appendChild(sec);
+  });
+  var now=new Date(),pretty=now.toLocaleDateString("en-US",{timeZone:TZ,weekday:"long",year:"numeric",month:"long",day:"numeric"});
+  document.getElementById("prettydate").textContent=pretty;
+  document.getElementById("foot").innerHTML='Refreshed live at '+now.toLocaleTimeString("en-US",{timeZone:TZ,hour:"numeric",minute:"2-digit"})+' ET. Listings data from <a href="https://www.tvmaze.com">TVmaze.com</a> (CC BY-SA).';
+  stale.style.display="none";
+}).catch(function(){});                         // on any failure keep the saved page and the notice
+})();
 </script>
 </body>
 </html>
@@ -126,7 +182,7 @@ try{var n=new Date(),k=n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate();if(k
 
 out = PAGE
 for token, value in {"PRETTY": pretty, "BODY": body, "GENERATED": generated,
-                     "JS": f"{today.year}-{today.month}-{today.day}"}.items():
+                     "ISO": today.isoformat()}.items():
     out = out.replace(f"@@{token}@@", value)
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(out)
