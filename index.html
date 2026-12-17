@@ -30,22 +30,26 @@ a{color:inherit}
 <body>
 <main>
 <h1><span>On TV Tonight</span></h1>
-<p class="date">Primetime on ABC · CBS · The CW · FOX · NBC<br><span id="prettydate">Wednesday, December 16, 2026</span> — all times Eastern (Central: one hour earlier)</p>
-<div id="stale">This listing is for Wednesday, December 16, 2026 and may be out of date.</div>
+<p class="date">Primetime on ABC · CBS · The CW · FOX · NBC<br><span id="prettydate">Thursday, December 17, 2026</span> — all times Eastern (Central: one hour earlier)</p>
+<div id="stale">This listing is for Thursday, December 17, 2026 and may be out of date.</div>
 
 <div id="listings">
 <section class="slot"><h2>8:00 PM</h2>
-<div class="show"><span class="net cbs">CBS</span><span class="t">Survivor</span> – <span class="ep">Heavy Is the Head That Wears the Crown · S51 E13</span><span class="new">New</span><p class="d">One castaway will be crowned Sole Survivor and awarded the $1 million prize.</p></div>
-<div class="show"><span class="net fox">FOX</span><span class="t">The Floor</span> – <span class="ep">The Champion of Champions Is Crowned · S6 E12</span><span class="new">New</span><p class="d">The final eight champions take to The Floor for one last showdown in a nail-biting finale. They'll have to keep their eyes on the prize to claim the title.</p></div>
+<div class="show"><span class="net abc">ABC</span><span class="t">iHeartRadio Jingle Ball</span> – <span class="ep">iHeartRadio Jingle Ball 2026 · S2026 E1</span><span class="new">New</span><p class="d">The season's iconic holiday music event, with performances by this year's top artists and star-studded appearances, returns to ring in the holiday cheer.</p></div>
+<div class="show"><span class="net fox">FOX</span><span class="t">Next Level Baker</span> – <span class="ep">All Aboard The Next Level Express! Part 1 · S2 E5</span><span class="new">New</span><p class="d">With the grand finale just one bake away, the final five bakers face a tough 60-minute savory bake.</p></div>
+</section>
+
+<section class="slot"><h2>9:00 PM</h2>
+<div class="show"><span class="net fox">FOX</span><span class="t">Next Level Baker</span> – <span class="ep">All Aboard The Next Level Express! Part 2 · S2 E6</span><span class="new">New</span><p class="d">Only four finalists remain and face the toughest challenge of the competition: a spectacular three-tiered cake, with each tier baked on a different level of the tower.</p></div>
 </section>
 </div>
 
 <p class="note">Listings come from a community database and mainly cover scheduled episodes. Live sports, specials and repeats may be missing, and times can change.</p>
-<footer id="foot">Updated 3:23 PM ET. Listings data from <a href="https://www.tvmaze.com">TVmaze.com</a> (CC BY-SA).</footer>
+<footer id="foot">Updated 8:06 AM ET. Listings data from <a href="https://www.tvmaze.com">TVmaze.com</a> (CC BY-SA).</footer>
 </main>
 <script>
 (function(){
-var BAKED="2026-12-16", TZ="America/New_York";
+var BAKED="2026-12-17", TZ="America/New_York";
 var NET={"abc":"ABC","nbc":"NBC","cbs":"CBS","fox":"FOX","the cw":"CW","cw":"CW"};
 var ORDER=["ABC","CBS","CW","FOX","NBC"];
 function parts(d){var o={};new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(function(p){o[p.type]=p.value;});return o;}
