@@ -30,19 +30,25 @@ a{color:inherit}
 <body>
 <main>
 <h1><span>On TV Tonight</span></h1>
-<p class="date">Primetime on ABC · CBS · The CW · FOX · NBC<br><span id="prettydate">Friday, January 1, 2027</span> — all times Eastern (Central: one hour earlier)</p>
-<div id="stale">This listing is for Friday, January 1, 2027 and may be out of date.</div>
+<p class="date">Primetime on ABC · CBS · The CW · FOX · NBC<br><span id="prettydate">Saturday, January 2, 2027</span> — all times Eastern (Central: one hour earlier)</p>
+<div id="stale">This listing is for Saturday, January 2, 2027 and may be out of date.</div>
 
 <div id="listings">
-<section class="slot"><div class="show"><p class="d">No listings found for tonight. TVmaze may not have today’s schedule yet.</p></div></section>
+<section class="slot"><h2>8:00 PM</h2>
+<div class="show"><span class="net nbc">NBC</span><span class="t">The Rockford Files</span> – <span class="ep">Good to Be Back · S1 E1</span><span class="new">New</span><p class="d">Fresh out of prison and threatened by debtors, Jim Rockford reluctantly takes on a teenager's infidelity case and quickly finds himself at the center of a high-profile murder plot that puts both him…</p></div>
+</section>
+
+<section class="slot"><h2>10:00 PM</h2>
+<div class="show"><span class="net cbs">CBS</span><span class="t">48 Hours</span> – <span class="ep">The Mailbox Murder · S39 E11</span><span class="new">New</span><p class="d">On a brutally cold night in November 2023, Michelle Long, a 50-year-old teacher and mother of three, was found shot to death at her mailbox in Columbiana County, Ohio.</p></div>
+</section>
 </div>
 
 <p class="note">Listings come from a community database and mainly cover scheduled episodes. Live sports, specials and repeats may be missing, and times can change.</p>
-<footer id="foot">Updated 1:58 PM ET. Listings data from <a href="https://www.tvmaze.com">TVmaze.com</a> (CC BY-SA).</footer>
+<footer id="foot">Updated 8:44 AM ET. Listings data from <a href="https://www.tvmaze.com">TVmaze.com</a> (CC BY-SA).</footer>
 </main>
 <script>
 (function(){
-var BAKED="2027-01-01", TZ="America/New_York";
+var BAKED="2027-01-02", TZ="America/New_York";
 var NET={"abc":"ABC","nbc":"NBC","cbs":"CBS","fox":"FOX","the cw":"CW","cw":"CW"};
 var ORDER=["ABC","CBS","CW","FOX","NBC"];
 function parts(d){var o={};new Intl.DateTimeFormat("en-US",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(d).forEach(function(p){o[p.type]=p.value;});return o;}
